@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "name": "Demo data tier",
+  "description": "Drill-down target of the \"Data tier\" group in the demo web application.",
+  "nodes": [
+    {
+      "id": "32e56180-e6c8-40f7-8b18-1dacbc545d87",
+      "kind": "group",
+      "label": "Primary",
+      "position": {
+        "x": 0,
+        "y": 80
+      },
+      "binding": {
+        "kind": "none"
+      },
+      "size": {
+        "width": 400,
+        "height": 230
+      }
+    },
+    {
+      "id": "1ac74d40-7a90-460f-8eb0-d057ea655ec9",
+      "kind": "group",
+      "label": "Replica",
+      "position": {
+        "x": 480,
+        "y": 80
+      },
+      "binding": {
+        "kind": "host",
+        "host": "db02"
+      },
+      "size": {
+        "width": 280,
+        "height": 230
+      }
+    },
+    {
+      "id": "9e1ea93b-20e0-4bc2-96d6-b5c0ce559601",
+      "kind": "label",
+      "label": "Data tier (drill-down demo)",
+      "position": {
+        "x": 0,
+        "y": -10
+      },
+      "binding": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "10735785-2616-4876-bb9f-a1c020078921",
+      "kind": "object",
+      "label": "db01",
+      "position": {
+        "x": 30,
+        "y": 60
+      },
+      "binding": {
+        "kind": "host",
+        "host": "db01"
+      },
+      "icon": "database",
+      "parentId": "32e56180-e6c8-40f7-8b18-1dacbc545d87"
+    },
+    {
+      "id": "6eff9e9d-6591-4a1b-a041-ca3942935cc7",
+      "kind": "object",
+      "label": "db01 disk",
+      "position": {
+        "x": 30,
+        "y": 150
+      },
+      "binding": {
+        "kind": "service",
+        "host": "db01",
+        "service": "disk"
+      },
+      "icon": "generic",
+      "parentId": "32e56180-e6c8-40f7-8b18-1dacbc545d87"
+    },
+    {
+      "id": "0bb9d382-291c-4b2a-87cb-5f5228753d2d",
+      "kind": "object",
+      "label": "db01 load",
+      "position": {
+        "x": 220,
+        "y": 150
+      },
+      "binding": {
+        "kind": "service",
+        "host": "db01",
+        "service": "load"
+      },
+      "icon": "generic",
+      "parentId": "32e56180-e6c8-40f7-8b18-1dacbc545d87"
+    },
+    {
+      "id": "d203be46-705d-4ce3-9418-ed34b4387c6e",
+      "kind": "object",
+      "label": "db02",
+      "position": {
+        "x": 40,
+        "y": 90
+      },
+      "binding": {
+        "kind": "host",
+        "host": "db02",
+        "includeServices": true
+      },
+      "icon": "database",
+      "parentId": "1ac74d40-7a90-460f-8eb0-d057ea655ec9"
+    },
+    {
+      "id": "569a21a0-3001-4cbc-a2cb-cd18d809bb48",
+      "kind": "object",
+      "label": "cache01",
+      "position": {
+        "x": 240,
+        "y": 400
+      },
+      "binding": {
+        "kind": "host",
+        "host": "cache01",
+        "includeServices": true
+      },
+      "icon": "database"
+    },
+    {
+      "id": "54421639-4a8a-4ab0-ab6e-ebf27df89fae",
+      "kind": "label",
+      "label": "\u2190 Web application",
+      "position": {
+        "x": 560,
+        "y": -10
+      },
+      "binding": {
+        "kind": "none"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "d663eba8-3423-4414-bc45-925a7978ca42",
+      "source": "d203be46-705d-4ce3-9418-ed34b4387c6e",
+      "target": "10735785-2616-4876-bb9f-a1c020078921",
+      "label": "replicates from",
+      "binding": {
+        "kind": "none"
+      },
+      "style": "dashed"
+    }
+  ]
+}

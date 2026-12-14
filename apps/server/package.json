@@ -1,0 +1,27 @@
+{
+  "name": "@icinga-monitoring-map/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cd ../.. && tsx watch --clear-screen=false apps/server/src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "pino": "^9.14.0",
+    "pino-http": "^10.5.0",
+    "sequelize": "^6.37.8",
+    "undici": "^7.30.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15"
+  },
+  "license": "MIT"
+}

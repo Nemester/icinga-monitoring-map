@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "name": "Demo web application",
+  "description": "Proxy \u2192 two backends \u2192 database and cache. Edges are bound to the connection checks.",
+  "nodes": [
+    {
+      "id": "68468e67-ccf3-45c2-a69f-64a9aae7ca20",
+      "kind": "group",
+      "label": "Data tier",
+      "position": {
+        "x": 40,
+        "y": 440
+      },
+      "size": {
+        "width": 640,
+        "height": 200
+      },
+      "binding": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "07246346-91bc-4ff2-b517-c1c79ddc9633",
+      "kind": "label",
+      "label": "Demo web application (mock data)",
+      "position": {
+        "x": 200,
+        "y": -90
+      },
+      "binding": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "ced72791-96bb-4c0d-bef3-0fb42afd1aa4",
+      "kind": "object",
+      "label": "Internet",
+      "icon": "cloud",
+      "position": {
+        "x": 280,
+        "y": -20
+      },
+      "binding": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "7fe9f1ca-79ff-42a4-ad48-5884d29bb279",
+      "kind": "object",
+      "label": "proxy01",
+      "icon": "proxy",
+      "position": {
+        "x": 280,
+        "y": 130
+      },
+      "binding": {
+        "kind": "host",
+        "host": "proxy01",
+        "includeServices": true
+      }
+    },
+    {
+      "id": "70af3131-dbbf-4598-87c9-61630ace22c8",
+      "kind": "object",
+      "label": "backend01",
+      "icon": "server",
+      "position": {
+        "x": 40,
+        "y": 290
+      },
+      "binding": {
+        "kind": "host",
+        "host": "backend01",
+        "includeServices": true
+      }
+    },
+    {
+      "id": "6254c9ea-47ab-4a4e-b2ee-4c3498ebf8a6",
+      "kind": "object",
+      "label": "backend02",
+      "icon": "server",
+      "position": {
+        "x": 520,
+        "y": 290
+      },
+      "binding": {
+        "kind": "host",
+        "host": "backend02",
+        "includeServices": true
+      }
+    },
+    {
+      "id": "fd61f8b1-ffeb-4d6b-8a87-1dd33c2af677",
+      "kind": "object",
+      "label": "db01",
+      "icon": "database",
+      "position": {
+        "x": 330,
+        "y": 70
+      },
+      "parentId": "68468e67-ccf3-45c2-a69f-64a9aae7ca20",
+      "binding": {
+        "kind": "host",
+        "host": "db01",
+        "includeServices": true
+      }
+    },
+    {
+      "id": "0538f80d-10d0-4b48-8aa9-47cd00a12bd6",
+      "kind": "object",
+      "label": "cache01",
+      "icon": "database",
+      "position": {
+        "x": 40,
+        "y": 70
+      },
+      "parentId": "68468e67-ccf3-45c2-a69f-64a9aae7ca20",
+      "binding": {
+        "kind": "host",
+        "host": "cache01",
+        "includeServices": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "8c50b4f6-2cbe-4d76-9e5a-d85cb6c76197",
+      "source": "ced72791-96bb-4c0d-bef3-0fb42afd1aa4",
+      "target": "7fe9f1ca-79ff-42a4-ad48-5884d29bb279",
+      "label": "HTTPS :443",
+      "binding": {
+        "kind": "none"
+      },
+      "arrow": "forward"
+    },
+    {
+      "id": "c9a726ab-5bfc-40ad-a3e9-9975edc9999d",
+      "source": "7fe9f1ca-79ff-42a4-ad48-5884d29bb279",
+      "target": "70af3131-dbbf-4598-87c9-61630ace22c8",
+      "label": "HTTP :8080",
+      "binding": {
+        "kind": "service",
+        "host": "proxy01",
+        "service": "backend-http"
+      },
+      "arrow": "forward"
+    },
+    {
+      "id": "0b09eefc-9e11-4c68-ac00-d09079138d1a",
+      "source": "7fe9f1ca-79ff-42a4-ad48-5884d29bb279",
+      "target": "6254c9ea-47ab-4a4e-b2ee-4c3498ebf8a6",
+      "label": "HTTP :8080",
+      "binding": {
+        "kind": "service",
+        "host": "proxy01",
+        "service": "backend02-http"
+      },
+      "arrow": "forward"
+    },
+    {
+      "id": "07baf481-96e9-417a-bba8-5c4b7bca8445",
+      "source": "70af3131-dbbf-4598-87c9-61630ace22c8",
+      "target": "fd61f8b1-ffeb-4d6b-8a87-1dd33c2af677",
+      "label": "MySQL :3306",
+      "binding": {
+        "kind": "service",
+        "host": "backend01",
+        "service": "db-connection"
+      },
+      "arrow": "forward"
+    },
+    {
+      "id": "1254737f-9550-4f97-a2b1-790f732085a6",
+      "source": "6254c9ea-47ab-4a4e-b2ee-4c3498ebf8a6",
+      "target": "fd61f8b1-ffeb-4d6b-8a87-1dd33c2af677",
+      "label": "MySQL :3306",
+      "binding": {
+        "kind": "service",
+        "host": "backend02",
+        "service": "db-connection"
+      },
+      "arrow": "forward"
+    },
+    {
+      "id": "d7772bad-1b55-4753-beb8-f77410667b23",
+      "source": "70af3131-dbbf-4598-87c9-61630ace22c8",
+      "target": "0538f80d-10d0-4b48-8aa9-47cd00a12bd6",
+      "label": "Redis :6379",
+      "binding": {
+        "kind": "service",
+        "host": "backend01",
+        "service": "redis-connection"
+      },
+      "arrow": "forward",
+      "style": "dashed"
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}
